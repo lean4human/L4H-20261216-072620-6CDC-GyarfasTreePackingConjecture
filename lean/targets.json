@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "75fb318d1452436eea4e2ba2028455a6cd0122a4f9121acad5f481a617c7b677",
       "source": {
-        "revision": "8c6261c14856cb524fd6f8ff220e8a303f72c4a3",
+        "revision": "25abc68501b74c70a9c462f1f3ea91d67f92d423",
         "path": "README.md",
-        "sha256": "2850284d7ab45050112c2d02eb6d3d1d2aacfc20f62bb58945da0afcc28d75ed",
+        "sha256": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6",
         "authors": [
           "András Gyárfás"
         ],
