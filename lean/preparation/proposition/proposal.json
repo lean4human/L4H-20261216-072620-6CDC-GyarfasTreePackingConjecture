@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n \\ge 2$ and every family $T_2,\\ldots,T_n$ of trees with $T_k$ on exactly $k$ vertices,",
+      "id": "orders-and-arbitrary-family",
+      "lean_fragment": "∀ (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k)),\n    (∀ k ∈ Set.Icc 2 n, (T k).IsTree) →\n      Erdos743.IsTreeDecomposition n T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. A tree is a connected acyclic graph, and $K_n$ is the graph on $n$ vertices with every pair of distinct vertices adjacent.",
+      "id": "tree-and-complete-graph",
+      "lean_fragment": "(⋃ k : Set.Icc (2 : ℕ) n, ((T k.val).map (f k)).edgeSet) =\n      (⊤ : SimpleGraph (Fin n)).edgeSet\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k)),\n    (∀ k ∈ Set.Icc 2 n, (T k).IsTree) →\n      Erdos743.IsTreeDecomposition n T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $T_k$ is the image of its edges under an injective vertex map from $T_k$ to $K_n$. Different copies may share vertices.",
+      "id": "injective-copies",
+      "lean_fragment": "∃ f : (k : Set.Icc (2 : ℕ) n) → Fin k.val → Fin n,\n    (∀ k, Function.Injective (f k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "各副本的边集必须两两不交",
+      "id": "edge-disjointness",
+      "lean_fragment": "(∀ (k l : Set.Icc (2 : ℕ) n), k.val < l.val →\n      Disjoint ((T k.val).map (f k)).edgeSet ((T l.val).map (f l)).edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "并且它们的并集必须等于 $K_n$ 的边集。",
+      "id": "all-edges-covered",
+      "lean_fragment": "(⋃ k : Set.Icc (2 : ℕ) n, ((T k.val).map (f k)).edgeSet) =\n      (⊤ : SimpleGraph (Fin n)).edgeSet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25abc68501b74c70a9c462f1f3ea91d67f92d423",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes a family with one arbitrary tree of each order from two through the order of the complete graph. It expresses the decomposition through injective vertex maps whose edge images partition the host edge set.",
+      "credit": "András Gyárfás posed the conjecture. Gyárfás and J. Lehel recorded it and proved the cases with at most two non-stars or with only stars and paths. Their paper notes that S. Zaks independently found the stars-and-paths result. Paul Erdős restated the conjecture starting at order two.",
+      "motivation": "The trees have exactly as many edges in total as the complete graph. The question is whether every such family can be placed so that it uses each edge exactly once.",
+      "statement": "For every integer $n \\ge 2$ and every family $T_2,\\ldots,T_n$ of trees with $T_k$ on exactly $k$ vertices, can the complete graph $K_n$ be decomposed into copies of $T_2,\\ldots,T_n$? The copies must have pairwise disjoint edge sets, and their edge sets must together contain every edge of $K_n$.",
+      "title": "Gyárfás’s tree packing conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题对完全图的阶数以及从二阶到该阶数的任意树族作全称量化，并用顶点单射刻画各副本。各副本的边集恰好划分完全图的整个边集。",
+      "credit": "András Gyárfás 提出猜想。他与 J. Lehel 在合著中记录此问，并证明了至多两棵树可以不是星图，以及每棵树都是星图或路径这两个特例。论文脚注记载 S. Zaks 独立得到后一个特例。Paul Erdős 将原问重述为从二阶树起算。",
+      "motivation": "这些树的边数之和恰好等于完全图的边数。问题是每一组这样的树能否放进完全图，使每条边恰好使用一次。",
+      "statement": "对任意整数 $n \\ge 2$，任取一组树 $T_2,\\ldots,T_n$，其中 $T_k$ 恰有 $k$ 个顶点。完全图 $K_n$ 能否分解成这些树的副本？各副本的边集必须两两不交，并且它们的并集必须等于 $K_n$ 的边集。",
+      "title": "Gyárfás 树打包猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-072620-6CDC-GyarfasTreePackingConjecture",
+  "review_scope": {
+    "boundary_cases": "n 为零或一时区间为空，宿主完全图也无边。n 为二时唯一所需树是单边树。原著的一阶树可在非空宿主中映到任一顶点，边集为空。",
+    "correspondence": {
+      "conclusion": "同时存在每棵树的顶点单射。映射后的边集在不同索引之间不交，且这些边集的并集等于 Fin n 上完全图的整个边集。",
+      "correspondence": "把任意有限树及宿主完全图重标号可得到 Lean 所用的顶点类型。同构副本的嵌入给出单射，单射的图像也给出同构副本。把标号移回即得到原文的边分解。",
+      "definitions": "Fin k 给每棵 k 阶树一个固定大小的标号顶点集。SimpleGraph 与 IsTree 分别给出无向简单图和连通无环条件。Fin n 上的顶图是完全图，其 edgeSet 由无序边组成。",
+      "hypotheses": "每个闭区间二至 n 中的 k 都要求 T k 是 k 阶树。输入树族任意，区间外的图不参与打包，目标也没有最大度或树形限制。",
+      "reviewer": "site-review-jI6a1R91qHZfj0lSxztePCSTIJWPcu_TVJG9M-7UCrI",
+      "scope": "整个任意树族的精确分解是被评审的命题。原论文的星与路径特例、有最大度界的后续结果，以及只打包最大的一批树的结果，均各有额外范围限制。",
+      "source_statement": "Gyárfás–Lehel（1978）印刷第 463 页首段把 packing 定义为完全图的边不交分解，随后问任意从一阶到 n 阶的树族能否如此打包。Erdős（1981）作者存档第 15 页第七节直接写二阶到 n 阶各一棵树，完全图是其 edge disjoint union。"
+    },
+    "dependencies": "采用同一 Mathlib 的 SimpleGraph、IsTree、map、edgeSet 和顶图语义，另用闭区间与集合并等基础定义。来源对应由标号、图像与数边验证，题仓准入 CI 负责校验固定 Lean 文件。",
+    "domains": "n 是自然数。T 是以所有自然数为索引的依赖族，各成员的顶点集为 Fin k。只在 Set.Icc 2 n 使用树条件和映射，在区间外可任意补图。",
+    "nonvacuity": "每个非空阶数区间都有合法树族，例如取各阶路径。n 为二时唯一一条完全图边必须由二阶树实际覆盖。对每个 n 都量化，不能通过增大 n 或限制树族来满足目标。",
+    "preparer": "site-publication-25abc68501b74c70a9c462f1f3ea91d67f92d423",
+    "reviewer": "site-review-jI6a1R91qHZfj0lSxztePCSTIJWPcu_TVJG9M-7UCrI",
+    "source_sha256": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6",
+    "target_digest": "75fb318d1452436eea4e2ba2028455a6cd0122a4f9121acad5f481a617c7b677"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "András Gyárfás"
+    ],
+    "locator": "Gyárfás and Lehel (1978), printed p. 463, opening paragraph. Erdős (1981), author archive p. 15, Section VII, paragraph beginning “Another attractive conjecture of Gyárfás”. Erdős Problem 743.",
+    "path": "README.md",
+    "prior_credit": "András Gyárfás posed the conjecture. Gyárfás and J. Lehel recorded it and proved the cases where all but at most two trees are stars or where every tree is a star or a path. Paul Erdős recorded the conjecture with tree orders starting at two.",
+    "revision": "25abc68501b74c70a9c462f1f3ea91d67f92d423",
+    "sha256": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6"
+  },
+  "source_digest": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6",
+  "sources": {
+    "README.md": {
+      "sha256": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos743.IsTreeDecomposition (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k)) : Prop :=\n  ∃ f : (k : Set.Icc (2 : ℕ) n) → Fin k.val → Fin n,\n    (∀ k, Function.Injective (f k)) ∧\n    (∀ (k l : Set.Icc (2 : ℕ) n), k.val < l.val →\n      Disjoint ((T k.val).map (f k)).edgeSet ((T l.val).map (f l)).edgeSet) ∧\n    (⋃ k : Set.Icc (2 : ℕ) n, ((T k.val).map (f k)).edgeSet) =\n      (⊤ : SimpleGraph (Fin n)).edgeSet\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k)),\n    (∀ k ∈ Set.Icc 2 n, (T k).IsTree) →\n      Erdos743.IsTreeDecomposition n T\n",
+    "state": "preparing",
+    "target_digest": "75fb318d1452436eea4e2ba2028455a6cd0122a4f9121acad5f481a617c7b677"
+  },
+  "target_id": "proposition"
+}
