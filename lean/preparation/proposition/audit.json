@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为零或一时两个区间端点之间没有索引。n 为二时只有索引二。原著的一阶树可以任选一个宿主顶点映入。",
+      "clause": "orders-and-arbitrary-family",
+      "conclusion": "Erdos743.IsTreeDecomposition n T 使用完全相同的闭区间，于是每个二至 n 的阶数恰有一个输入成员和一个副本。",
+      "definitions": "Fin k 恰有 k 个顶点。每个 k 阶有限树可通过顶点双射重标号，区间外可用任意简单图补成依赖族。",
+      "dependencies": "依赖自然数、依赖函数、Fin k、Set.Icc 和 SimpleGraph.IsTree。重标号不改变图的阶数与树性质。",
+      "hypotheses": "闭区间包含两个端点。对每个 k 只要求树谓词，顶点个数由类型决定，并且没有最大度或树形限制。",
+      "nonvacuity": "对任意 n 可选各阶路径组成合法输入。任意树族的量词同样容纳 n 阶星树，以及同一族内各阶不同的树形。",
+      "quantifiers": "先量化每个自然数 n 和任意依赖图族 T，再以条件约束闭区间二至 n 中的全部成员。存在的各个嵌入可以依赖 n 和 T。",
+      "scope_and_credit": "Gyárfás–Lehel 首段明确问 arbitrary sequence。Erdős 第 15 页明确写 k 从 2 到 n、每棵树有 k 个顶点。最大度受限的结果只覆盖原量词的一部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 与 Fin 1 中都没有互异顶点对，完全图边集为空。Fin 2 上的完全图恰有一条无向边。",
+      "clause": "tree-and-complete-graph",
+      "conclusion": "目标中的等式右侧取该顶图的全部边，左侧取输入树映入同一宿主顶点集后产生的所有边。",
+      "definitions": "SimpleGraph 表示无向且无自环的简单图，IsTree 要求连通且无圈。顶图 ⊤ 连接任意两个互异顶点，因此正是该顶点集上的完全图。",
+      "dependencies": "结构对应依赖 Mathlib 的 SimpleGraph、IsTree、Fin 和顶图约定。闭区间保证无需对空顶点集指定一棵树。",
+      "hypotheses": "只有闭区间内的图被要求连通无圈。宿主的完全性由顶图构造固定，无需另加图结构假设。",
+      "nonvacuity": "对 n 至少为二，宿主有边而且指定阶的有限简单路径确实存在，等式覆盖要求有具体内容。",
+      "quantifiers": "树谓词逐一应用于指定阶数的输入图。每个 n 的宿主由完整的 Fin n 顶点集确定，对全族共用。",
+      "scope_and_credit": "Gyárfás–Lehel 印刷第 463 页先规定有限、无向、无自环的图，并把 K_n 解释为 n 个顶点的完全图。冻结中英文对树和完全图的定义与此一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空索引时可取空依赖函数。k 等于二时单射把两个顶点送到不同宿主顶点，产生一个有效边像。",
+      "clause": "injective-copies",
+      "conclusion": "每个 k 的边像构成原树的子图副本，不同树的顶点像允许相交。k 等于 n 的顶点像遍及宿主。",
+      "definitions": "图的 map 以该顶点函数取得输入边的像。单射保证不同顶点有不同的像，所得图像边复制原树的图结构。",
+      "dependencies": "使用 Mathlib 的 Function.Injective、SimpleGraph.map 与 edgeSet。顶点单射诱导原树无向边集到图像边集的双射。",
+      "hypotheses": "每棵输入树的定义域是 Fin k，映射的陪域是共同的 Fin n。区间内 k 至多为 n，映入宿主在顶点数量上可行。",
+      "nonvacuity": "单射阻止把一条树边压成一个点，也保证同一树的不同边不会重合。各副本之间仍须同时满足边分解条件。",
+      "quantifiers": "一个存在量化的依赖映射族对每个索引给出各自的顶点映射，之后逐个要求映射单射。",
+      "scope_and_credit": "Gyárfás–Lehel 把分解分块指定为与输入图同构的图。冻结英中假设使用顶点单射描述副本，吻合原文的同构要求与共同宿主。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 至多为二时树族至多有一个索引，配对条件自然成立。n 为三时二阶单边与三阶路径的两条边必须不交。",
+      "clause": "edge-disjointness",
+      "conclusion": "任何一条宿主边最多被一棵树的副本使用。这个条件与对全并集的覆盖要求合起来给出边分解。",
+      "definitions": "Disjoint 应用到两个 map 图的 edgeSet，要求没有同一条无向边出现在两个副本中。",
+      "dependencies": "自然数严格全序和集合不交的对称性支持逐对检查。Mathlib 的边集把一条无向边的两个方向视为同一边。",
+      "hypotheses": "比较两棵树的边时，它们属于同一个见证映射族，且各自的顶点映射已要求为单射。",
+      "nonvacuity": "在三阶完全图中，若把二阶树放到三阶路径已用的一条边上，这对映射会被 Disjoint 排除。",
+      "quantifiers": "量化同一闭区间中的两种索引。两个不同自然数总能排序，因此一次严格小于比较就覆盖每一对不同的树。",
+      "scope_and_credit": "原著第 463 页使用 edge-disjoint decomposition，Erdős 存档第 15 页使用 edge disjoint union。两处都把不交条件施加在边上。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零或一时取空并而右侧也是空集。n 为二时覆盖等式要求唯一那条宿主边出现。",
+      "clause": "all-edges-covered",
+      "conclusion": "k 从二到 n 的 k−1 之和等于完全图边数。像边均是宿主边，故不交像的并集已经覆盖整张完全图。Lean 同时把这一等式写为显式结论。",
+      "definitions": "左边是各树图像的无向边并集，右边是 Fin n 上顶图的边集。集合等式要求每条宿主边都落在该并集中。",
+      "dependencies": "使用有限树的边数为顶点数减一、简单完全图的边数和有限不交并的加法计数。固定 Formal Conjectures 的 erdos_743 也在声明前给出同一计数。",
+      "hypotheses": "每棵 k 阶树有 k−1 条边，顶点单射保留边数。图像边集两两不交，因此并集大小为这些边数之和。",
+      "nonvacuity": "例如三阶完全图中路径副本贡献两条边，二阶树必须用第三条边，因而既不冲突也没有遗漏。",
+      "quantifiers": "并集遍历二至 n 的全部树索引，比较的宿主边集由同一外层 n 确定。所有图像均取自同一个映射见证。",
+      "scope_and_credit": "两份原页均要求完整分解。Janzer–Montgomery 仅打包最大的线性比例树，子族总边数不足以刻画全部边的覆盖。度数受限的精确分解也只回答其受限输入。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d7f0cbeac87204b38d54d3ca8bb23dd801e113099810b8df4dc2e2238d62fe9",
+  "repository": "lean4human/L4H-20261216-072620-6CDC-GyarfasTreePackingConjecture",
+  "reviewer_operation": "site-review-jI6a1R91qHZfj0lSxztePCSTIJWPcu_TVJG9M-7UCrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核读 Gyárfás–Lehel 作者存档 PDF 第 1 页（印刷第 463 页）首段，原文先给 “an edge-disjoint decomposition”，随后明确 “The following question was posed by A. Gyárfás” 并列 T₁ 至 Tₙ。 再读 Erdős 作者存档 PDF 第 15 页（页眉同为 15）第七节，原句写 “k = 2, 3, …, n” 与 “K(n) is the edge disjoint union of the Tₖ’s”。 一阶树无边，在任何非空宿主任取一个顶点放入即可。Lean 还纳入 n 为零或一的空分解，这两种情形自动成立。各阶树重标号到 Fin k 后，原问题的任一分解给出目标所需的单射族。反向读取这些单射的边像便得到原问题的每个副本及整张完全图的边分解。 冻结中英文题名、题面、假设、来源与 revision 3 管理回读逐项一致。KaTeX 0.19.1 成功渲染题面及假设中的 28 处行内公式。 原始引文保存 original-conjecture 与提出者 András Gyárfás，1978 是被引原著的出版年。Lehel 是原著合作者，Erdős 是重述者，Bloom 第 743 题用于索引定位。后二条的普通引文角色符合用途。 原著第 463 页定理 1 处理至多两棵树可以不是星的情形，第 464 页定理 2 处理每棵树都是星或路径的情形。该页脚注记载 S. Zaks 独立得到定理 2，建议的双语归功补充了这一点。 Joos、Kim、Kühn、Osthus 的 arXiv:1606.03953v2 第 2 页定理 1.2 对任意固定最大度界和充分大的 n 成立，且只对阶数 i 大于 εn 的树施加该界，ε 是随固定度界选取的正数。 Allen、Böttcher、Clemens、Hladký、Piguet、Taraz 的 arXiv:2106.11720v3 第 5 页定理 6 适用于充分大的 n 且所有成员最大度至多 cn/log n，c 是某个正的常数。 Janzer 与 Montgomery 的 arXiv:2403.10515v2 第 2 页定理 1.2 对所选树无度数限制，处理的是最大的一段线性数目的树。上述部分结果均没有给出冻结的全称结论。 本版引文没有完整解答角色，与已核材料相符。站点回读中的 Erdős problems 系列、图论与组合数学领域、Research paper 出处、Conjecture 原文形式及 open-question 目标归类均对应本题。",
+  "source_digest": "8e406492251bf78c0a90070b3bc1b157844ff0e651fed61e2f921bbab6c9c4d6",
+  "target_id": "proposition"
+}
