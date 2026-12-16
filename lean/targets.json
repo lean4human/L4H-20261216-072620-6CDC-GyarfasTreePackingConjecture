@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-072620-6CDC-GyarfasTreePackingConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "75fb318d1452436eea4e2ba2028455a6cd0122a4f9121acad5f481a617c7b677",
+      "source": {
+        "revision": "8c6261c14856cb524fd6f8ff220e8a303f72c4a3",
+        "path": "README.md",
+        "sha256": "2850284d7ab45050112c2d02eb6d3d1d2aacfc20f62bb58945da0afcc28d75ed",
+        "authors": [
+          "András Gyárfás"
+        ],
+        "locator": "Gyárfás and Lehel (1978), printed p. 463, opening paragraph. Erdős (1981), author archive p. 15, Section VII, paragraph beginning “Another attractive conjecture of Gyárfás”. Erdős Problem 743.",
+        "prior_credit": "András Gyárfás posed the conjecture. Gyárfás and J. Lehel recorded it and proved the cases where all but at most two trees are stars or where every tree is a star or a path. Paul Erdős recorded the conjecture with tree orders starting at two."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n \\ge 2$ and every family $T_2,\\ldots,T_n$ of trees with $T_k$ on exactly $k$ vertices, can the complete graph $K_n$ be decomposed into copies of $T_2,\\ldots,T_n$? The copies must have pairwise disjoint edge sets, and their edge sets must together contain every edge of $K_n$.",
+          "title": "Gyárfás’s tree packing conjecture",
+          "value": "The formal target fixes the requirement that an arbitrary family with one tree of each order gives an exact partition of the complete graph’s edges."
+        },
+        "zh": {
+          "statement": "对任意整数 $n \\ge 2$，任取一组树 $T_2,\\ldots,T_n$，其中 $T_k$ 恰有 $k$ 个顶点。完全图 $K_n$ 能否分解成这些树的副本？各副本的边集必须两两不交，并且它们的并集必须等于 $K_n$ 的边集。",
+          "title": "Gyárfás 树打包猜想",
+          "value": "形式命题把每个阶数恰取一棵任意树、各副本的边互不重叠且覆盖完全图全部边的要求固定下来。"
+        }
+      }
+    }
+  }
 }
